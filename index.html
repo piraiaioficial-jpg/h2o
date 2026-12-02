@@ -230,9 +230,9 @@
     <details><summary>¿Qué horario tienen?</summary><p>Lunes a sábado, de 9:00 a 21:00.</p></details>
     <details><summary>¿Cuánto dura cada turno?</summary><p>Todos los servicios se reservan en bloques de 1 h 30.</p></details>
     <details><summary>¿Con cuánta anticipación puedo reservar?</summary><p>Desde 2 horas hasta 3 días antes.</p></details>
-    <details><summary>¿Cómo pago?</summary><p>Para asegurar tu turno pagas la mitad del precio (seña) por QR al barbero que elijas: Pirai te pasa el QR por WhatsApp. El resto lo pagas en el local, en efectivo o con QR.</p></details>
-    <details><summary>¿Cuándo queda confirmada mi reserva?</summary><p>Cuando tu barbero recibe la seña: te llega un mensaje de Pirai. Si no pagas la seña en 15 minutos, la hora se libera para otro cliente.</p></details>
-    <details><summary>¿Cómo cambio o cancelo mi reserva?</summary><p>Por WhatsApp, escribiéndole a Pirai, nuestro asistente. Puedes cambiar la hora hasta 1 hora antes de tu turno, y cancelar hasta la hora de tu turno: si no vas a poder venir, avísanos para liberar la hora. Si cambias la hora, la seña se mantiene; si cancelas o no vienes, no se devuelve.</p></details>
+    <details><summary>¿Cómo pago?</summary><p>Para asegurar tu turno pagas la mitad del precio (adelanto) por QR al barbero que elijas: Pirai te pasa el QR por WhatsApp. El resto lo pagas en el local, en efectivo o con QR.</p></details>
+    <details><summary>¿Cuándo queda confirmada mi reserva?</summary><p>Cuando tu barbero recibe el adelanto: te llega un mensaje de Pirai. Si no pagas el adelanto en 15 minutos, la hora se libera para otro cliente.</p></details>
+    <details><summary>¿Cómo cambio o cancelo mi reserva?</summary><p>Por WhatsApp, escribiéndole a Pirai, nuestro asistente. Puedes cambiar la hora hasta 1 hora antes de tu turno, y cancelar hasta la hora de tu turno: si no vas a poder venir, avísanos para liberar la hora. Si cambias la hora, el adelanto se mantiene; si cancelas o no vienes, no se devuelve.</p></details>
     <details><summary>¿Atienden sin reserva?</summary><p>Sí, si hay un barbero libre en ese momento.</p></details>
   </div>
 </section>
@@ -400,7 +400,7 @@
     const b = (datos.barberos || []).find(x => x.nombre === sel.barbero) || {};
     const pct = (datos.reglas && datos.reglas.sena_porcentaje) || 0;
     const filas = [['Servicio', s.nombre + ' · Bs ' + s.precio], ['Barbero', sel.barbero], ['Día', fechaLarga(sel.fecha)], ['Hora', sel.hora]];
-    if (b.sena && pct) filas.push(['Seña por QR', bs(Math.round(Number(s.precio) * pct) / 100) + (pct === 50 ? ' (la mitad)' : '')]);
+    if (b.sena && pct) filas.push(['Adelanto por QR', bs(Math.round(Number(s.precio) * pct) / 100) + (pct === 50 ? ' (la mitad)' : '')]);
     $('#resumen').innerHTML = filas.map(([k, v]) => '<div><span>' + k + '</span><b>' + esc(v) + '</b></div>').join('');
   }
   $('#telefono').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 8); });
@@ -450,7 +450,7 @@
       '<div class="resumen">' + [['Servicio', s.servicio + ' · Bs ' + s.precio], ['Barbero', s.barbero], ['Día', fechaLarga(s.fecha)], ['Hora', s.hora]]
         .map(([k, v]) => '<div><span>' + k + '</span><b>' + esc(v) + '</b></div>').join('') + '</div>' +
       '<p>' + (r.sena_bs > 0
-        ? 'Al mandar el código, Pirai te pasa el QR de ' + esc(s.barbero) + ' para pagar la seña de <b>' + bs(r.sena_bs) + '</b> (la mitad) en ' + (r.pago_vence_min || 15) + ' minutos. Tu reserva se confirma cuando ' + esc(s.barbero) + ' recibe el pago. Si cancelas o no vienes, la seña no se devuelve; si cambias la hora, se mantiene.'
+        ? 'Al mandar el código, Pirai te pasa el QR de ' + esc(s.barbero) + ' para pagar el adelanto de <b>' + bs(r.sena_bs) + '</b> (la mitad) en ' + (r.pago_vence_min || 15) + ' minutos. Tu reserva se confirma cuando ' + esc(s.barbero) + ' recibe el pago. Si cancelas o no vienes, el adelanto no se devuelve; si cambias la hora, se mantiene.'
         : r.confirmacion_automatica
         ? 'Como tu turno es dentro de menos de 3 horas, queda confirmado apenas mandes el código.'
         : '3 horas antes de tu turno te llegará un mensaje para confirmar tu asistencia.') + '</p>';
